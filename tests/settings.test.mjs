@@ -26,7 +26,8 @@ test("the options keep their keys, scopes and defaults", () => {
   const summary = Object.fromEntries(Object.entries(definitions)
     .map(([key, def]) => [key, `${def.scope ?? "world"}:${def.default}`]));
   assert.deepEqual(summary, {
-    uiLanguage: "client:default", playerSwitch: "world:true", playerEdit: "world:true", applyTo: "world:all",
+    uiLanguage: "client:default", playerSwitch: "world:true", playerEdit: "world:true", playerLooks: "world:true",
+    playerDesign: "world:true", lookHud: "user:true", applyTo: "world:all",
     newTokens: "world:true", chatNotice: "world:false", transition: "world:fade", transitionDuration: "world:600",
     hudButton: "user:true"
   });

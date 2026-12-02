@@ -4,6 +4,7 @@
  */
 
 import {MODULE_ID, TESTED_VERSIONS, TRANSITIONS} from "./config.mjs";
+import {getLooks, lookSupport} from "./looks.mjs";
 import {usablePoses} from "./poses.mjs";
 import {getPoses, imageAspect, isVistaScene} from "./vista.mjs";
 
@@ -18,6 +19,14 @@ function checkIntegrations() {
   if ( !game.modules.get("ember")?.active ) problems.push(_loc("SVPS.SELFTEST.EmberInactive"));
   if ( !globalThis.ember?.api?.canvas?.sceneManagers?.EmberVista ) problems.push(_loc("SVPS.SELFTEST.VistaClass"));
   if ( !CONFIG.Canvas.managedScenes ) problems.push(_loc("SVPS.SELFTEST.ManagedScenes"));
+  // Looks of animated characters build on Ember's dynamic tokens and its Token Maker
+  const looks = lookSupport();
+  const missingApi = looks.problems.filter(p => p !== "ember");
+  if ( game.modules.get("ember")?.active && missingApi.length ) {
+    problems.push(_loc("SVPS.SELFTEST.LooksApi", {api: missingApi.join(", ")}));
+  }
+  const withLooks = game.actors.filter(a => getLooks(a).length).length;
+  if ( withLooks ) notes.push(_loc("SVPS.SELFTEST.LooksSaved", {count: withLooks}));
   const vistaScenes = game.scenes.filter(isVistaScene);
   if ( !vistaScenes.length ) notes.push(_loc("SVPS.SELFTEST.NoVistas"));
   const vistaTokens = vistaScenes.flatMap(s => s.tokens.contents);

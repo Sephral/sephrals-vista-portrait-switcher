@@ -5,6 +5,13 @@ import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {PortraitGallery, openGallery, refreshGalleries} from "./gallery.mjs";
 import {onRenderTokenHUD} from "./hud.mjs";
+import {openLookMaker} from "./look-maker.mjs";
+import {CharacterLooks, openLooks, refreshLooks} from "./looks-app.mjs";
+import {LOOKS_PALETTE, onRenderTokenHUDLooks} from "./looks-hud.mjs";
+import {
+  addLook, applyLook, currentLookConfig, getLooks, isAnimated, lookState, lookSupport, removeLook, saveCurrentLook, saveLooks,
+  stepLook, updateLook
+} from "./looks.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {openSettings, registerSettings} from "./settings.mjs";
@@ -19,11 +26,13 @@ Hooks.once("init", () => {
   registerDebug();
   registerUsage(MODULE_ID, {
     features: ["portraitSwitch", "hudSwitch", "gallerySwitch", "galleryOpened", "imagesAdded", "folderImport",
-      "suggestVariants"],
-    settings: ["playerSwitch", "applyTo", "transition"]
+      "suggestVariants", "lookSwitch", "lookHud", "lookSaved", "lookDesigned", "looksOpened"],
+    settings: ["playerSwitch", "applyTo", "transition", "playerLooks", "playerDesign"]
   });
 
   Hooks.on("renderTokenHUD", onRenderTokenHUD);
+  Hooks.on("renderTokenHUD", onRenderTokenHUDLooks);
+  Hooks.on("updateToken", onUpdateToken);
   Hooks.on("preCreateToken", onPreCreateToken);
   Hooks.on("getHeaderControlsActorSheetV2", addHeaderControl);
   Hooks.on("getActorContextOptions", addContextOptions);
@@ -56,7 +65,39 @@ Hooks.once("init", () => {
     runSelfTest,
     /** Save the debug file of Sephral's modules (GM): about one chat message, or without an id the latest picture. */
     saveDebugFile: messageId => saveDebugFile(messageId ?? null, {moduleId: MODULE_ID}),
-    PortraitGallery
+    PortraitGallery,
+    /** Looks of animated characters (Ember's dynamic tokens): list, put on, save, design. */
+    looks: {
+      /** The saved looks of an actor. */
+      get: getLooks,
+      /** Store a list of looks on an actor. */
+      save: saveLooks,
+      /** Put a look (id, name or number) on a token or character. */
+      apply: applyLook,
+      /** Put on the next (+1) or previous (-1) look. */
+      step: stepLook,
+      /** The saved look a token or character wears now, if any. */
+      current: lookState,
+      /** The configuration of Ember's dynamic token a token or character shows now. */
+      config: currentLookConfig,
+      /** Save what a token or character shows now as a look. */
+      saveCurrent: saveCurrentLook,
+      /** Save a configuration as a new look of an actor. */
+      add: addLook,
+      /** Rename a look or give it a new configuration. */
+      update: updateLook,
+      /** Remove a look. */
+      remove: removeLook,
+      /** Open the looks window of a token or character. */
+      open: openLooks,
+      /** Open the designer for a new look or a saved one. */
+      design: (actor, options) => openLookMaker(actor, options),
+      /** Does this token or character show an animated dynamic token? */
+      isAnimated,
+      /** Can this world use looks (Ember active with the needed API)? */
+      support: lookSupport,
+      CharacterLooks
+    }
   };
 });
 
@@ -85,6 +126,23 @@ function onUpdateActor(actor, changes) {
     || ("ownership" in changes);
   if ( !relevant ) return;
   refreshGalleries(actor);
+  refreshLooks(actor);
   const hud = canvas?.hud?.token;
   if ( hud?.rendered && (hud.document?.baseActor === actor) ) hud.render();
 }
+
+/* -------------------------------------------- */
+
+/**
+ * A token showing another look: mark the worn look in the open looks window and the token HUD.
+ * @param {TokenDocument} token
+ * @param {object} changes
+ */
+function onUpdateToken(token, changes) {
+  if ( !foundry.utils.hasProperty(changes, "flags.ember.dynamicToken") ) return;
+  const actor = token.baseActor;
+  if ( actor ) refreshLooks(actor);
+  const hud = canvas?.hud?.token;
+  if ( hud?.rendered && (hud.document === token) && (hud.activePalette !== LOOKS_PALETTE) ) hud.render();
+}
+

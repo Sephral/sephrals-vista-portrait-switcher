@@ -9,11 +9,12 @@
   flex-direction: column;
   gap: 4px;
   width: max-content;
-  max-width: calc(4 * 92px + 16px);
+  max-width: calc(6 * 92px + 24px);
+  max-height: var(--svps-palette-max, 70vh);
   padding: 6px;
   text-align: left;
   color: var(--control-icon-color);
-  background: rgb(20 18 28 / 0.9);
+  background: rgb(20 18 28 / 0.97);
 }
 
 #token-hud .svps-palette-head {
@@ -74,7 +75,15 @@
 #token-hud .svps-palette-grid {
   display: grid;
   grid-template-columns: repeat(var(--svps-columns, 4), 88px);
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 2px;
 }
 
 #token-hud .svps-palette .svps-pose {
@@ -97,11 +106,18 @@
 }
 
 #token-hud .svps-pose-label {
+  display: -webkit-box;
   max-width: 82px;
+  min-height: 2.4em;
   font-size: var(--font-size-12);
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   pointer-events: none;
 }
 
@@ -181,7 +197,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(220px, min(30%, 340px)), 1fr));
   align-content: start;
   gap: 8px;
   overflow-y: auto;
@@ -207,7 +223,8 @@
   display: block;
   flex: none;
   width: 100%;
-  height: 170px;
+  height: auto;
+  aspect-ratio: 13 / 10;
   padding: 0;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.3);
@@ -299,6 +316,236 @@
   flex: 1;
   min-width: 200px;
   margin: 0;
+}
+
+/* ---------------------------------------- */
+/* Looks of animated characters             */
+/* ---------------------------------------- */
+
+.svps-looks .window-content {
+  padding: 0;
+}
+
+.svps-looks-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 12px;
+}
+
+.svps-looks .svps-looks-note {
+  margin: 0;
+}
+
+.svps-looks .svps-look-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(140px, min(22%, 240px)), 1fr));
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.svps-looks .svps-look-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--color-border, #7a7971);
+  border-radius: 6px;
+  transition: border-color 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.svps-looks .svps-look-card[draggable="true"] {
+  cursor: grab;
+}
+
+.svps-looks .svps-look-card:hover {
+  border-color: var(--color-warm-3, #c9593f);
+}
+
+.svps-looks .svps-look-card.dragging {
+  opacity: 0.4;
+}
+
+.svps-looks .svps-look-card.drop-before {
+  box-shadow: inset 3px 0 0 var(--color-warm-2, #ee9b3a);
+}
+
+.svps-looks .svps-look-card.drop-after {
+  box-shadow: inset -3px 0 0 var(--color-warm-2, #ee9b3a);
+}
+
+.svps-looks .svps-look-card.active {
+  border-color: var(--color-warm-2, #ee9b3a);
+  box-shadow: 0 0 6px var(--color-warm-2, #ee9b3a);
+}
+
+.svps-looks .svps-look-busy {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-size: 1.6rem;
+  background: rgb(0 0 0 / 45%);
+}
+
+.svps-looks .svps-look-card.busy .svps-look-busy {
+  display: grid;
+}
+
+/* Until the window is resized by hand it fits its looks, up to a part of the screen */
+.svps-looks:not(.svps-sized) .svps-look-cards {
+  max-height: min(62vh, 660px);
+}
+
+.svps-looks .svps-look-thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.svps-looks .svps-look-thumb img {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+  border: none;
+  pointer-events: none;
+}
+
+.svps-looks .svps-look-thumb > i {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.svps-looks .svps-look-worn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #1b1b1b;
+  background: var(--color-warm-2, #ee9b3a);
+  font-size: 11px;
+}
+
+.svps-looks .svps-look-name {
+  min-height: 1.4em;
+  text-align: center;
+  font-weight: bold;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.svps-looks .svps-look-card[data-look-id] .svps-look-name {
+  cursor: text;
+}
+
+/* Brush and menu sit at the top left of the picture, quiet until the card is pointed at */
+.svps-looks .svps-look-tools {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  gap: 3px;
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+.svps-looks .svps-look-card:is(:hover, :focus-within) .svps-look-tools {
+  opacity: 1;
+}
+
+.svps-looks .svps-look-tool {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  color: #f0f0e0;
+  background: rgb(10 10 14 / 75%);
+  font-size: 12px;
+}
+
+.svps-looks .svps-look-tool:hover {
+  border-color: var(--color-warm-2, #ee9b3a);
+}
+
+.svps-looks .svps-look-rename {
+  width: 100%;
+  height: 24px;
+  text-align: center;
+}
+
+/* What the character wears without being saved: dashed, with its own save button */
+.svps-looks .svps-look-unsaved {
+  border-style: dashed;
+  cursor: default;
+}
+
+.svps-looks .svps-look-unsaved .svps-look-thumb {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--button-border-color, #7a7971);
+}
+
+.svps-looks .svps-look-unsaved .svps-look-name {
+  font-weight: normal;
+  font-style: italic;
+}
+
+.svps-looks .svps-look-save {
+  height: 26px;
+  min-height: 0;
+  padding: 0 6px;
+  font-size: var(--font-size-12);
+}
+
+.svps-looks .svps-gallery-foot .hint {
+  flex: 1;
+  margin: 0;
+}
+
+.svps-looks .svps-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  opacity: 0.8;
+}
+
+#token-hud .svps-look > i {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  font-size: 1.6rem;
+  opacity: 0.6;
+}
+
+.svps-look-name-dialog label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 /* ---------------------------------------- */

@@ -1,0 +1,54 @@
+<div class="svps-looks-body">
+  <header class="svps-gallery-head">
+    <img class="svps-actor-img" src="{{actor.img}}" alt="">
+    <div class="svps-head-text">
+      <h2>{{actor.name}}</h2>
+      <p class="hint">{{#if forToken}}{{localize "SVPS.Looks.HintToken" token=forToken}}{{else}}{{localize "SVPS.Looks.HintActor"}}{{/if}}</p>
+    </div>
+  </header>
+
+  {{#unless supported}}
+  <p class="svps-empty">{{localize "SVPS.Looks.Unsupported"}}</p>
+  {{else}}
+  {{#unless animated}}<p class="hint svps-looks-note">{{localize "SVPS.Looks.NotAnimatedHint"}}</p>{{/unless}}
+
+  <section class="svps-look-cards">
+    {{#if unsaved}}
+    <article class="svps-look-card svps-look-unsaved active">
+      <div class="svps-look-thumb">
+        {{#if unsaved.thumb}}<img src="{{unsaved.thumb}}" alt="" decoding="async">{{else}}<i class="fa-solid fa-shirt" inert></i>{{/if}}
+        <span class="svps-look-worn"><i class="fa-solid fa-check" inert></i></span>
+      </div>
+      <span class="svps-look-name">{{localize "SVPS.Looks.Unsaved"}}</span>
+      {{#if designable}}
+      <button type="button" class="svps-look-save" data-action="saveCurrent"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "SVPS.Looks.SaveLook"}}</button>
+      {{/if}}
+    </article>
+    {{/if}}
+    {{#each looks as |look|}}
+    <article class="svps-look-card{{#if look.active}} active{{/if}}" data-look-id="{{look.id}}"{{#if @root.designable}} draggable="true"{{/if}}>
+      <button type="button" class="svps-look-thumb" data-action="wear" {{#unless @root.wearable}}disabled{{/unless}}
+        data-tooltip aria-label="{{localize "SVPS.Looks.Wear" look=look.name}}">
+        {{#if look.thumb}}<img src="{{look.thumb}}" alt="" loading="lazy" decoding="async">{{else}}<i class="fa-solid fa-shirt" inert></i>{{/if}}
+        {{#if look.active}}<span class="svps-look-worn"><i class="fa-solid fa-check" inert></i></span>{{/if}}
+        <span class="svps-look-busy"><i class="fa-solid fa-spinner fa-spin" inert></i></span>
+      </button>
+      {{#if @root.designable}}
+      <div class="svps-look-tools">
+        <button type="button" class="svps-look-tool" data-action="edit" data-tooltip aria-label="{{localize "SVPS.Looks.Edit"}}"><i class="fa-solid fa-paintbrush" inert></i></button>
+        <button type="button" class="svps-look-tool" data-action="menu" data-tooltip aria-label="{{localize "SVPS.Looks.More"}}"><i class="fa-solid fa-ellipsis-vertical" inert></i></button>
+      </div>
+      {{/if}}
+      <span class="svps-look-name"{{#if @root.designable}} data-tooltip="{{localize "SVPS.Looks.RenameHint"}}"{{/if}}>{{look.name}}</span>
+    </article>
+    {{else}}
+    {{#unless unsaved}}<p class="svps-empty">{{localize (ifThen designable "SVPS.Looks.EmptyDesign" "SVPS.Looks.Empty")}}</p>{{/unless}}
+    {{/each}}
+  </section>
+
+  <footer class="svps-gallery-foot">
+    {{#if designable}}<button type="button" data-action="design"><i class="fa-solid fa-paintbrush" inert></i> {{localize "SVPS.Looks.Design"}}</button>{{/if}}
+    <p class="hint">{{{footHint}}}</p>
+  </footer>
+  {{/unless}}
+</div>

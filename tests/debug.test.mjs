@@ -24,9 +24,30 @@ test("the debug file part counts galleries and Vista scenes", () => {
     tested: TESTED_VERSIONS,
     installed: {ember: "0.6.3", core: "14.369"},
     galleries: {characters: 1, portraits: 2},
+    looks: {characters: 0, looks: 0, missing: ["EmberDynamicToken.create", "EmberDynamicToken.fromDocument",
+      "EmberDynamicToken.hasDynamicToken", "EmberDynamicToken#toJSON", "EmberDynamicToken#save", "EmberDynamicTokenConfig"]},
     vistaScenes: [],
     viewedSceneIsVista: false
   });
+});
+
+test("the debug file part counts looks and finds Ember's interface for them", () => {
+  installWorld();
+  const look = {id: "l1", name: "Travel", config: {templateId: "human", layers: {}, colors: {}}};
+  game.actors.push({flags: {[MODULE_ID]: {looks: [look, {...look, id: "l2", name: "Battle"}]}}});
+  class EmberDynamicToken {
+    static create() {}
+    static fromDocument() {}
+    static hasDynamicToken() {}
+    toJSON() {}
+    save() {}
+  }
+  globalThis.ember = {api: {canvas: {EmberDynamicToken}, applications: {EmberDynamicTokenConfig: class {}}}};
+  try {
+    assert.deepEqual(describeState().looks, {characters: 1, looks: 2, missing: []});
+  } finally {
+    delete globalThis.ember;
+  }
 });
 
 test("the module registers its part of the shared debug file", () => {

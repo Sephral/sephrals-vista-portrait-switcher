@@ -20,6 +20,8 @@
 * **Remembers the choice:** a character keeps its portrait, and new tokens in a Vista start with it.
 * **Soft transitions:** fade, swirl, morph, hologram and more.
 * **Heroes too:** groups who place their heroes in Vistas can let players switch their own portraits.
+* **Looks for animated characters:** keep whole looks of animated tokens, from body and face to clothes, gear and colors, and switch with one click in the token HUD on any scene.
+* **Players design their own looks:** the token maker opens as a design mode, and the result becomes a look of the character. You decide whether players may switch and design.
 
 ## How it works
 

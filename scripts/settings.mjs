@@ -9,6 +9,7 @@ import {registerDebugMenu} from "./debug-file.mjs";
 import {refreshGalleries} from "./gallery.mjs";
 import {refreshTokenHUD} from "./hud.mjs";
 import {FOLLOW_FOUNDRY, applyModuleLanguage} from "./language.mjs";
+import {refreshLooks} from "./looks-app.mjs";
 import {runSelfTest} from "./selftest.mjs";
 
 /**
@@ -47,6 +48,11 @@ export const SETTINGS = [
   }},
   {id: "display", settings: {
     hudButton: {type: Boolean, default: true, scope: "user", onChange: refreshTokenHUD}
+  }},
+  {id: "looks", settings: {
+    playerLooks: {type: Boolean, default: true, onChange: refreshTokenHUD},
+    playerDesign: {type: Boolean, default: true, onChange: refreshTokenHUD},
+    lookHud: {type: Boolean, default: true, scope: "user", onChange: refreshTokenHUD}
   }}
 ];
 
@@ -59,7 +65,10 @@ export const SETTINGS = [
 function onLanguageChange(value) {
   applyModuleLanguage(value).then(() => {
     refreshTokenHUD();
-    for ( const actor of game.actors ) refreshGalleries(actor);
+    for ( const actor of game.actors ) {
+      refreshGalleries(actor);
+      refreshLooks(actor);
+    }
     if ( game.settings.sheet?.rendered ) game.settings.sheet.render();
   });
 }

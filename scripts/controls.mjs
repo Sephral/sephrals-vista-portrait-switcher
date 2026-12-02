@@ -1,8 +1,11 @@
 /**
- * Ways to reach the gallery outside the token HUD: the actor sheet header and the actor directory's context menu.
+ * Ways to reach the gallery and the looks outside the token HUD: the actor sheet header and the actor directory's
+ * context menu.
  */
 
 import {openGallery} from "./gallery.mjs";
+import {openLooks} from "./looks-app.mjs";
+import {canDesign, canWear, getLooks, isAnimated, lookSupport} from "./looks.mjs";
 import {canEdit, canSwitch, galleryActor, posesOf} from "./vista.mjs";
 
 /* -------------------------------------------- */
@@ -20,23 +23,42 @@ function canOpen(actor) {
 }
 
 /**
- * Add "Vista portraits" to the header menu of actor sheets.
+ * May the current user open the looks of this actor? Only for animated characters of Ember.
+ * @param {Actor|null} actor
+ * @returns {boolean}
+ */
+function canOpenLooks(actor) {
+  if ( !actor || actor.pack || !lookSupport().ok || !isAnimated(actor) ) return false;
+  return canDesign(actor) || (canWear(actor) && (getLooks(actor).length > 0));
+}
+
+/**
+ * Add "Vista portraits" and "Looks" to the header menu of actor sheets.
  * @param {foundry.applications.api.ApplicationV2} app
  * @param {object[]} controls
  */
 export function addHeaderControl(app, controls) {
   const actor = galleryActor(app.document);
-  if ( !canOpen(actor) ) return;
-  controls.push({
-    icon: "fa-solid fa-masks-theater",
-    label: "SVPS.Gallery.Open",
-    action: "svpsOpenGallery",
-    onClick: () => openGallery(actor)
-  });
+  if ( canOpen(actor) ) {
+    controls.push({
+      icon: "fa-solid fa-masks-theater",
+      label: "SVPS.Gallery.Open",
+      action: "svpsOpenGallery",
+      onClick: () => openGallery(actor)
+    });
+  }
+  if ( canOpenLooks(actor) ) {
+    controls.push({
+      icon: "fa-solid fa-shirt",
+      label: "SVPS.Looks.Open",
+      action: "svpsOpenLooks",
+      onClick: () => openLooks(app.document?.token ?? actor)
+    });
+  }
 }
 
 /**
- * Add "Vista portraits" to the context menu of the actor directory.
+ * Add "Vista portraits" and "Looks" to the context menu of the actor directory.
  * @param {foundry.applications.sidebar.tabs.ActorDirectory} app
  * @param {object[]} options
  */
@@ -47,5 +69,11 @@ export function addContextOptions(app, options) {
     icon: "fa-solid fa-masks-theater",
     visible: li => canOpen(actorOf(li)),
     onClick: (event, li) => openGallery(actorOf(li))
+  });
+  options.push({
+    label: "SVPS.Looks.Open",
+    icon: "fa-solid fa-shirt",
+    visible: li => canOpenLooks(actorOf(li)),
+    onClick: (event, li) => openLooks(actorOf(li))
   });
 }

@@ -56,6 +56,47 @@
       "Add": "Add selected",
       "None": "No other images whose names start the same way were found next to the portrait."
     },
+    "Looks": {
+      "Open": "Looks",
+      "HUD": "Looks",
+      "Title": "Looks: {name}",
+      "DefaultName": "New look",
+      "HintActor": "A click on a picture changes the character, its prototype token and all its tokens.",
+      "HintToken": "A click on a picture changes only the token {token}.",
+      "NotAnimatedHint": "This character has no animated token yet. Design a look and wear it.",
+      "NotAnimated": "{name} shows no animated token.",
+      "Unsupported": "Looks need animated tokens, which this world does not offer.",
+      "Wear": "Wear {look}",
+      "Design": "Design a new look",
+      "SaveLook": "Save look",
+      "Edit": "Edit in the token maker",
+      "UpdateFromCurrent": "Replace with the current look",
+      "Rename": "Rename",
+      "Duplicate": "Copy",
+      "Remove": "Remove look",
+      "RemoveConfirm": "Remove the look {look}?",
+      "MakerNew": "New look for {name}",
+      "MakerEdit": "Edit look {look} of {name}",
+      "Name": "Name",
+      "WearNow": "Wear it right away",
+      "Ok": "OK",
+      "Saved": "Saved look {look} for {name}.",
+      "Unknown": "{name} has no look \"{look}\".",
+      "NoPermission": "You may not change the looks of {name}.",
+      "SomeFailed": "{count} tokens of {name} could not take the look (see the console).",
+      "Empty": "No looks yet.",
+      "EmptyDesign": "No looks yet. Save the current look or design a new one.",
+      "HudEmpty": "No looks yet. Design one with the brush.",
+      "FootHint": "A look keeps everything: body, face, hair, clothes, gear and colors.",
+      "WearShort": "Put on",
+      "More": "More",
+      "RenameHint": "Double click to rename",
+      "Unsaved": "Current, not saved",
+      "SaveUnsaved": "Save the current look",
+      "Overwrite": "Overwrite",
+      "SaveAsNew": "Save as a new look",
+      "FootHintDesign": "Right click or {menu} for more. Drag cards to sort them, double click a name to rename it."
+    },
     "LANGUAGE": {
       "default": "Follow Foundry",
       "de": "Deutsch",
@@ -73,6 +114,18 @@
       "playerEdit": {
         "name": "Players edit galleries",
         "hint": "Players may add, rename and remove the portraits of the characters they own."
+      },
+      "playerLooks": {
+        "name": "Players switch looks",
+        "hint": "Players may switch the looks of the animated characters they own."
+      },
+      "playerDesign": {
+        "name": "Players design looks",
+        "hint": "Players may build, save and change looks for the characters they own in the token maker."
+      },
+      "lookHud": {
+        "name": "Looks in the token HUD",
+        "hint": "Show a button with the looks of animated characters in their token HUD."
       },
       "applyTo": {
         "name": "A switch changes",
@@ -118,7 +171,9 @@
       "PortraitFlag": "No Vista token carries Ember's portrait data (flags.ember.portrait). Sizes may be wrong.",
       "Transitions": "Foundry does not know these transitions: {types}",
       "Version": "{id} {current} (tested {tested})",
-      "NewVersions": "Sephral’s Vista Portrait Switcher was tested with older versions. New: {versions}. Please run the self test in the module settings (Configure Settings → Sephral’s Vista Portrait Switcher)."
+      "NewVersions": "Sephral’s Vista Portrait Switcher was tested with older versions. New: {versions}. Please run the self test in the module settings (Configure Settings → Sephral’s Vista Portrait Switcher).",
+      "LooksApi": "Looks miss a part of the animated token interface: {api}",
+      "LooksSaved": "{count} characters have saved looks."
     },
     "TRANSITIONS": {
       "fade": "Fade",

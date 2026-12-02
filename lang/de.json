@@ -56,6 +56,47 @@
       "Add": "Auswahl hinzufügen",
       "None": "Neben dem Porträt wurden keine weiteren Bilder mit gleichem Namensanfang gefunden."
     },
+    "Looks": {
+      "Open": "Looks",
+      "HUD": "Looks",
+      "Title": "Looks: {name}",
+      "DefaultName": "Neuer Look",
+      "HintActor": "Ein Klick auf ein Bild ändert den Charakter, seinen Prototyp und alle seine Tokens.",
+      "HintToken": "Ein Klick auf ein Bild ändert nur den Token {token}.",
+      "NotAnimatedHint": "Dieser Charakter hat noch keinen animierten Token. Entwirf einen Look und wechsle zu ihm.",
+      "NotAnimated": "{name} zeigt keinen animierten Token.",
+      "Unsupported": "Looks brauchen animierte Tokens, die diese Welt nicht anbietet.",
+      "Wear": "Zu {look} wechseln",
+      "Design": "Neuen Look entwerfen",
+      "SaveLook": "Look speichern",
+      "Edit": "Im Baukasten bearbeiten",
+      "UpdateFromCurrent": "Mit dem aktuellen Look überschreiben",
+      "Rename": "Umbenennen",
+      "Duplicate": "Kopieren",
+      "Remove": "Look entfernen",
+      "RemoveConfirm": "Den Look {look} entfernen?",
+      "MakerNew": "Neuer Look für {name}",
+      "MakerEdit": "Look {look} von {name} bearbeiten",
+      "Name": "Name",
+      "WearNow": "Gleich zu diesem Look wechseln",
+      "Ok": "OK",
+      "Saved": "Look {look} für {name} gespeichert.",
+      "Unknown": "{name} hat keinen Look „{look}“.",
+      "NoPermission": "Du darfst die Looks von {name} nicht ändern.",
+      "SomeFailed": "{count} Tokens von {name} konnten den Look nicht übernehmen (siehe Konsole).",
+      "Empty": "Noch keine Looks.",
+      "EmptyDesign": "Noch keine Looks. Speichere den aktuellen Look oder entwirf einen neuen.",
+      "HudEmpty": "Noch keine Looks. Entwirf einen mit dem Pinsel.",
+      "FootHint": "Ein Look speichert alles: Körper, Gesicht, Haare, Kleidung, Ausrüstung und Farben.",
+      "WearShort": "Anziehen",
+      "More": "Mehr",
+      "RenameHint": "Doppelklick zum Umbenennen",
+      "Unsaved": "Aktuell, nicht gespeichert",
+      "SaveUnsaved": "Aktuellen Look speichern",
+      "Overwrite": "Überschreiben",
+      "SaveAsNew": "Als neuen Look speichern",
+      "FootHintDesign": "Rechtsklick oder {menu} für mehr. Karten ziehen sortiert, Doppelklick auf den Namen benennt um."
+    },
     "LANGUAGE": {
       "default": "Foundry folgen",
       "de": "Deutsch",
@@ -73,6 +114,18 @@
       "playerEdit": {
         "name": "Spieler bearbeiten Galerien",
         "hint": "Spieler dürfen die Porträts ihrer eigenen Charaktere hinzufügen, umbenennen und entfernen."
+      },
+      "playerLooks": {
+        "name": "Spieler wechseln Looks",
+        "hint": "Spieler dürfen die Looks ihrer eigenen animierten Charaktere wechseln."
+      },
+      "playerDesign": {
+        "name": "Spieler entwerfen Looks",
+        "hint": "Spieler dürfen für ihre eigenen Charaktere im Token-Baukasten neue Looks bauen, speichern und ändern."
+      },
+      "lookHud": {
+        "name": "Looks in der Token-HUD",
+        "hint": "Zeigt in der Token-HUD animierter Charaktere einen Knopf mit ihren Looks."
       },
       "applyTo": {
         "name": "Ein Wechsel ändert",
@@ -118,7 +171,9 @@
       "PortraitFlag": "Kein Vista-Token trägt Embers Porträtdaten (flags.ember.portrait). Größen können falsch sein.",
       "Transitions": "Foundry kennt diese Übergänge nicht: {types}",
       "Version": "{id} {current} (getestet {tested})",
-      "NewVersions": "Sephral’s Vista Portrait Switcher wurde mit älteren Versionen getestet. Neu: {versions}. Bitte den Selbsttest in den Moduleinstellungen ausführen (Einstellungen konfigurieren → Sephral’s Vista Portrait Switcher)."
+      "NewVersions": "Sephral’s Vista Portrait Switcher wurde mit älteren Versionen getestet. Neu: {versions}. Bitte den Selbsttest in den Moduleinstellungen ausführen (Einstellungen konfigurieren → Sephral’s Vista Portrait Switcher).",
+      "LooksApi": "Für Looks fehlt ein Teil der Schnittstelle der animierten Tokens: {api}",
+      "LooksSaved": "{count} Charaktere haben gespeicherte Looks."
     },
     "TRANSITIONS": {
       "fade": "Überblenden",

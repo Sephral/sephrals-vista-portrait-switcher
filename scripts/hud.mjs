@@ -5,6 +5,7 @@
 
 import {MODULE_ID, PALETTE_ID, setting} from "./config.mjs";
 import {openGallery} from "./gallery.mjs";
+import {paletteColumns} from "./looks-data.mjs";
 import {usablePoses} from "./poses.mjs";
 import {countFeature} from "./usage.mjs";
 import {applyPose, canEdit, canSwitch, galleryActor, getPoses, isVistaScene, poseState} from "./vista.mjs";
@@ -40,7 +41,38 @@ export function onRenderTokenHUD(hud, element) {
   palette.dataset.palette = PALETTE_ID;
   palette.innerHTML = paletteHTML(token, actor, poses, {switchable, editable});
   palette.addEventListener("click", event => onPaletteClick(event, hud, token, actor));
+  button.addEventListener("click", () => fitPalette(palette));
   column.append(button, palette);
+  fitPalette(palette);
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Keep a palette inside the window. It opens beside the HUD as usual and moves up when it would reach below the bottom
+ * edge (tall Vista tokens, big galleries). What still does not fit scrolls inside the grid. The HUD is scaled with the
+ * canvas zoom, so screen distances are turned into the palette's own pixels.
+ * @param {HTMLElement|null} palette
+ */
+export function fitPalette(palette) {
+  if ( !palette ) return;
+  requestAnimationFrame(() => {
+    if ( !palette.isConnected || !palette.offsetHeight ) return;
+    const margin = 12;
+    palette.style.removeProperty("top");
+    palette.style.setProperty("--svps-palette-max", "none");
+    const rect = palette.getBoundingClientRect();
+    const scale = (rect.height / palette.offsetHeight) || 1;
+    const grid = palette.querySelector(".svps-palette-grid");
+    const frame = palette.offsetHeight - (grid?.clientHeight ?? 0);
+    const room = window.innerHeight - (2 * margin);
+    const wanted = Math.min(room, (frame + (grid?.scrollHeight ?? 0)) * scale);
+    let top = Math.max(rect.top, margin);
+    if ( (top + wanted) > (window.innerHeight - margin) ) top = Math.max(margin, window.innerHeight - margin - wanted);
+    const parent = palette.offsetParent?.getBoundingClientRect();
+    if ( parent && (Math.abs(top - rect.top) > 1) ) palette.style.top = `${Math.round((top - parent.top) / scale)}px`;
+    palette.style.setProperty("--svps-palette-max", `${Math.floor((window.innerHeight - margin - top) / scale)}px`);
+  });
 }
 
 /* -------------------------------------------- */
@@ -72,7 +104,7 @@ function paletteHTML(token, actor, poses, {switchable, editable}) {
       <img src="${escape(pose.src)}" alt="" loading="lazy"${pose.mirror ? ' class="svps-mirrored"' : ""}>
       <span class="svps-pose-label">${escape(pose.label)}</span></button>`;
   }).join("");
-  const columns = Math.min(4, Math.max(1, poses.length));
+  const columns = paletteColumns(poses.length);
   const body = cards ? `<div class="svps-palette-grid" style="--svps-columns: ${columns}">${cards}</div>`
     : `<p class="svps-empty">${escape(_loc("SVPS.HUD.Empty"))}</p>`;
   return `<div class="svps-palette-head"><span class="svps-palette-title">${escape(actor.name)}</span>
@@ -128,6 +160,7 @@ function reopenAfterRedraw(hud, token) {
     if ( (hud.rendered && (hud.document !== token)) || (placeable.scene !== canvas.scene) ) return;
     await hud.bind(placeable);
     hud.togglePalette(PALETTE_ID, true);
+    fitPalette(hud.element?.querySelector(`.palette[data-palette="${PALETTE_ID}"]`));
   });
   pendingReopen = {cancel: () => {
     Hooks.off("drawToken", hookId);
