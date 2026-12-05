@@ -7,6 +7,7 @@ import {MODULE_ID, PALETTE_ID, setting} from "./config.mjs";
 import {openGallery} from "./gallery.mjs";
 import {paletteColumns} from "./looks-data.mjs";
 import {usablePoses} from "./poses.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 import {applyPose, canEdit, canSwitch, galleryActor, getPoses, isVistaScene, poseState} from "./vista.mjs";
 
@@ -129,10 +130,12 @@ async function onPaletteClick(event, hud, token, actor) {
   switch ( target.dataset.svps ) {
     case "pose":
       countFeature(MODULE_ID, "hudSwitch");
+      tipUsed(MODULE_ID, "hudSwitch");
       await applyPose(token, target.dataset.poseId);
       break;
     case "reset":
       countFeature(MODULE_ID, "hudSwitch");
+      tipUsed(MODULE_ID, "hudSwitch");
       await applyPose(token, null);
       break;
     case "gallery":

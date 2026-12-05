@@ -9,6 +9,7 @@ import {MODULE_ID, makeId, setting} from "./config.mjs";
 import {
   cleanName, findLook, freeName, lookConfig, lookOf, moveLook, normalizeLook, normalizeLooks, placeLook
 } from "./looks-data.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 import {galleryActor} from "./vista.mjs";
 
@@ -209,6 +210,7 @@ export async function addLook(actor, {name, config, thumb}={}) {
   if ( !look ) throw new Error("A look needs a dynamic token configuration");
   await saveLooks(actor, [...looks, look]);
   countFeature(MODULE_ID, "lookSaved");
+  tipUsed(MODULE_ID, "lookSaved");
   return look;
 }
 

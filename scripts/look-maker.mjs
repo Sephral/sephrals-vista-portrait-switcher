@@ -9,6 +9,7 @@ import {cleanName, freeName, lookConfig} from "./looks-data.mjs";
 import {
   addLook, applyLook, canDesign, currentLookConfig, dynamicTokenClass, getLooks, tokenMakerClass, updateLook
 } from "./looks.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** The designer class, built once Ember's Token Maker class is known. */
@@ -86,6 +87,7 @@ function lookMakerClass() {
       if ( !look ) return;
       this.lookId = look.id;
       countFeature(MODULE_ID, "lookDesigned");
+      tipUsed(MODULE_ID, "lookDesigned");
       ui.notifications.info(_loc("SVPS.Looks.Saved", {look: look.name, name: this.actor.name}));
       if ( answer.wear ) await applyLook(this.target, look.id);
       await this.close();

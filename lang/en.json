@@ -1,5 +1,12 @@
 {
   "SVPS": {
+    "Tips": {
+      "folderImport": "\"Import folder\" adds every image of a folder to the gallery at once. Images already in it are skipped.",
+      "suggestVariants": "\"Suggest alternates\" finds images named like the portrait, for example merchant_angry next to merchant.",
+      "hudSwitch": "Right click a token and use the mask button in the HUD: the palette stays open for the next change.",
+      "lookSaved": "A look keeps everything an animated character wears. In the Looks window one click saves the current one.",
+      "lookDesigned": "The brush on a look card opens the designer for every part and color. Players can design too, if you allow it."
+    },
     "OwnPortrait": "Own portrait",
     "HUD": {
       "Button": "Vista portraits",

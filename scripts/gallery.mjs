@@ -5,6 +5,7 @@
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, makeId} from "./config.mjs";
 import {alternateFiles, cleanPortrait, fileStem, posesFromFiles} from "./poses.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 import {applyPose, canEdit, canSwitch, getPoses, poseState, savePoses} from "./vista.mjs";
 
@@ -129,6 +130,12 @@ export class PortraitGallery extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
+  }
+
+  /** @inheritDoc */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     this.element.addEventListener("dragover", event => event.preventDefault());
@@ -250,6 +257,7 @@ export class PortraitGallery extends HandlebarsApplicationMixin(ApplicationV2) {
       current: current?.split("/").slice(0, -1).join("/"),
       callback: async path => {
         countFeature(MODULE_ID, "folderImport");
+        tipUsed(MODULE_ID, "folderImport");
         try {
           const files = await browseImages(picker.activeSource, path, picker.source?.bucket);
           if ( !files.length ) {
@@ -275,6 +283,7 @@ export class PortraitGallery extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onSuggest() {
     if ( !game.user.can("FILES_BROWSE") ) return;
     countFeature(MODULE_ID, "suggestVariants");
+    tipUsed(MODULE_ID, "suggestVariants");
     const {files, failed} = await findAlternates(this.actor, getPoses(this.actor));
     if ( !files.length ) {
       if ( failed.length ) ui.notifications.error(_loc("SVPS.Gallery.FolderFailed", {path: failed.join(", ")}));

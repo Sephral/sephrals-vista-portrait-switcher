@@ -3,6 +3,7 @@ import {addContextOptions, addHeaderControl} from "./controls.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips} from "./tips.mjs";
 import {PortraitGallery, openGallery, refreshGalleries} from "./gallery.mjs";
 import {onRenderTokenHUD} from "./hud.mjs";
 import {openLookMaker} from "./look-maker.mjs";
@@ -20,8 +21,24 @@ import {
   applyPose, getPoses, isVistaScene, onPreCreateToken, poseState, posesOf, resolveTarget, savePoses, stepPose
 } from "./vista.mjs";
 
+/**
+ * "Show me" of the looks tips: the looks window of the character whose gallery shows the tip.
+ * @param {HTMLElement} root
+ */
+function showLooks(root) {
+  const actor = foundry.applications.instances.get(root.id)?.actor;
+  if ( actor ) openLooks(actor);
+}
+
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "folderImport", text: "SVPS.Tips.folderImport", highlight: "[data-action='importFolder']"},
+    {key: "suggestVariants", text: "SVPS.Tips.suggestVariants", highlight: "[data-action='suggest']"},
+    {key: "hudSwitch", text: "SVPS.Tips.hudSwitch"},
+    {key: "lookSaved", text: "SVPS.Tips.lookSaved", available: () => lookSupport().ok, show: root => showLooks(root)},
+    {key: "lookDesigned", text: "SVPS.Tips.lookDesigned", available: () => lookSupport().ok, show: root => showLooks(root)}
+  ]);
   registerSettings();
   registerDebug();
   registerUsage(MODULE_ID, {

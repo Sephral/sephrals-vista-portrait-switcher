@@ -1,5 +1,12 @@
 {
   "SVPS": {
+    "Tips": {
+      "folderImport": "„Ordner importieren“ legt alle Bilder eines Ordners auf einmal in die Galerie. Schon vorhandene werden übersprungen.",
+      "suggestVariants": "„Varianten vorschlagen“ findet Bilder mit gleichem Namensanfang, etwa haendler_wuetend neben haendler.",
+      "hudSwitch": "Rechtsklick auf ein Token, dann der Maskenknopf in der Token-HUD: Die Leiste bleibt für den nächsten Wechsel offen.",
+      "lookSaved": "Ein Look hält fest, was eine animierte Figur trägt. Im Fenster Looks speicherst du den aktuellen mit einem Klick.",
+      "lookDesigned": "Der Pinsel auf einer Look-Karte öffnet den Entwurf für jedes Teil und jede Farbe. Spieler dürfen das auch, wenn du es erlaubst."
+    },
     "OwnPortrait": "Eigenes Porträt",
     "HUD": {
       "Button": "Vista-Porträts",
