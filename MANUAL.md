@@ -88,7 +88,7 @@ After an update of Ember or Foundry the GM gets a short notice. The self test in
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for the Vista Portrait Switcher the verified and installed versions, how many characters have a gallery with how many portraits or looks, what of Ember's interface for looks is missing and which scenes are Vistas. Macros call `game.modules.get("sephrals-vista-portrait-switcher").api.saveDebugFile()`.
 
-The file contains chat text and whispers. Check it before you share it.
+It starts with a short summary and also lists where the world runs, the errors and warnings of the session from every source and the core and system settings the module depends on. The file contains chat text, whispers and error messages. Check it before you share it.
 
 ## Sephral’s Modules
 
