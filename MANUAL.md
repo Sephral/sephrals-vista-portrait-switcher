@@ -84,6 +84,16 @@ No names, chat messages, notes, dice results or other content of the world are s
 
 After an update of Ember or Foundry the GM gets a short notice. The self test in the settings checks that Ember's Vistas and the parts that looks need can still be found, loads every image of every gallery and posts the result as a chat message only the GM sees, with the images that cannot be loaded.
 
+## Module tools
+
+When Sephral's modules bring more than two tools, one button in the token controls on the left collects them: *Sephral’s Module Tools* (grid icon). A click opens a small window that lists every tool by name, sorted into categories. With many modules it has a tab for each category, a search and the tools used last. It only shows what this user may use.
+
+The star behind a name keeps a tool in the bar, right below the button, and another click takes it out again. Every user decides this for themselves. Until then a few tools are chosen. Switches that show a state, for example a running recording, always stay in the bar, and so do the buttons of all other modules.
+
+Arrow keys move through the list, Enter opens a tool and Escape closes the window. With one or two tools there is no such button, and the modules keep their own buttons in the bar.
+
+This module is listed as *Vista portraits*. It opens the gallery of the selected token or of your own character.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for the Vista Portrait Switcher the verified and installed versions, how many characters have a gallery with how many portraits or looks, what of Ember's interface for looks is missing and which scenes are Vistas. Macros call `game.modules.get("sephrals-vista-portrait-switcher").api.saveDebugFile()`.

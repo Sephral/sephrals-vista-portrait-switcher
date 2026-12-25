@@ -32,6 +32,13 @@ function canOpenLooks(actor) {
   return canDesign(actor) || (canWear(actor) && (getLooks(actor).length > 0));
 }
 
+/** Open the gallery of the selected token, or of the user's own character, from the menu "Module tools". */
+export function openForSelection() {
+  const actor = galleryActor(canvas.tokens?.controlled[0]) ?? game.user.character;
+  if ( canOpen(actor) ) openGallery(actor);
+  else ui.notifications.info(_loc("SVPS.Notify.SelectToken"));
+}
+
 /**
  * Add "Vista portraits" and "Looks" to the header menu of actor sheets.
  * @param {foundry.applications.api.ApplicationV2} app

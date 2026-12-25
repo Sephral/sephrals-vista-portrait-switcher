@@ -20,6 +20,7 @@
     "Notify": {
       "NoPermission": "You may not change the Vista portrait of {name}.",
       "UnknownPose": "{name} has no portrait \"{pose}\".",
+      "SelectToken": "Select the token of a character with portraits first.",
       "SelectTokens": "Select the tokens of {name} in this Vista first.",
       "MissingImage": "The image could not be loaded: {src}",
       "UpdateFailed": "The tokens in {scene} could not be changed (see the console).",

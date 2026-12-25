@@ -1,8 +1,9 @@
-import {MODULE_ID, TESTED_VERSIONS} from "./config.mjs";
-import {addContextOptions, addHeaderControl} from "./controls.mjs";
+import {MODULE_ID, TESTED_VERSIONS, setting} from "./config.mjs";
+import {addContextOptions, addHeaderControl, openForSelection} from "./controls.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerTips} from "./tips.mjs";
 import {PortraitGallery, openGallery, refreshGalleries} from "./gallery.mjs";
 import {onRenderTokenHUD} from "./hud.mjs";
@@ -32,6 +33,8 @@ function showLooks(root) {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{id: "gallery", title: "SVPS.Gallery.Open", icon: "fa-solid fa-masks-theater", category: "scene", order: 32, visible: () => game.modules.get("ember")?.active && (game.user.isGM || setting("playerSwitch") || setting("playerEdit")),
+    open: () => openForSelection()}]});
   registerTips(MODULE_ID, [
     {key: "folderImport", text: "SVPS.Tips.folderImport", highlight: "[data-action='importFolder']"},
     {key: "suggestVariants", text: "SVPS.Tips.suggestVariants", highlight: "[data-action='suggest']"},
